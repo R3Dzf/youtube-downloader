@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>YouTube Downloader</h1>
+            <p>Download videos and audio Online From Youtube</p>
+        </header>
+
+        <main>
+            <div class="card input-section">
+                <div class="input-group">
+                    <input type="text" id="urlInput" placeholder="Paste YouTube URL here..." autocomplete="off">
+                    <button id="fetchBtn" class="btn primary">Fetch Formats</button>
+                    <button id="fastBtn" class="btn secondary"
+                        style="margin-left: 0.5rem; background-color: #10b981; color: white;">Fast Download
+                        (720p)</button>
+                </div>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Fetching video info...</p>
+            </div>
+
+            <div id="videoInfo" class="card hidden">
+                <div class="video-header">
+                    <img id="thumbnail" src="" alt="Thumbnail">
+                    <div class="video-details">
+                        <h2 id="videoTitle">Video Title</h2>
+                        <p id="videoDuration">Duration: 00:00</p>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="video">Video</button>
+                    <button class="tab-btn" data-tab="audio">Audio Only</button>
+                </div>
+
+                <div class="tab-content active" id="videoTab">
+                    <div class="table-container">
+                        <table id="videoTable">
+                            <thead>
+                                <tr>
+                                    <th>Quality</th>
+                                    <th>FPS</th>
+                                    <th>Format</th>
+                                    <th>Size</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="audioTab">
+                    <div class="table-container">
+                        <table id="audioTable">
+                            <thead>
+                                <tr>
+                                    <th>Quality</th>
+                                    <th>Format</th>
+                                    <th>Size</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="progressSection" class="card hidden">
+                <h3>Downloading...</h3>
+                <div class="progress-bar-container">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+                <div class="progress-stats">
+                    <span id="progressText">0%</span>
+                    <span id="speedText">0 MB/s</span>
+                    <span id="etaText">ETA: --</span>
+                </div>
+                <p id="statusMessage">Starting...</p>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button id="cancelBtn" class="btn"
+                        style="background-color: var(--error-color); color: white;">Cancel Download</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Developed by Ahmed Youssef</p>
+        </footer>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="customModal" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitle">Title</h3>
+            <p id="modalMessage">Message</p>
+            <button id="modalCloseBtn" class="btn primary sm">OK</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
